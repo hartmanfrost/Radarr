@@ -1,5 +1,4 @@
 ﻿using System.Text;
-using MonoTorrent;
 using NLog;
 
 namespace NzbDrone.Core.MediaFiles.TorrentInfo
@@ -22,7 +21,7 @@ namespace NzbDrone.Core.MediaFiles.TorrentInfo
         {
             try
             {
-                return Torrent.Load(fileContents).InfoHashes.V1OrV2.ToHex();
+                return TorrentFileLoader.Load(fileContents).V1OrV2.ToHex();
             }
             catch
             {
